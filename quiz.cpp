@@ -6,31 +6,32 @@ Print amount per customer and total earnings. Use variables, input/output, loops
 #include <iostream>
 using namespace std;
 
-int main(){
-    
+int main() {
     int customers = 0;
-    
     cout << "Enter number of customers: ";
     cin >> customers;
-    
-    int storage[customers] = {0};
+
     int total = 0;
-    
-    for(int i = 0; i < customers; i++){
+
+    for (int i = 1; i <= customers; i++) {
+        int storage = 0;
         int price = 0;
-        cout << "Enter storage used by customer " << i + 1 << " in GBs: "; 
-        cin >> storage[i];
-        if(storage[i] > 15){
-            storage[i] = storage[i] - 15;
-            price = 25 * storage[i];
+
+        cout << "Enter storage used by customer " << i << " in GBs: ";
+        cin >> storage;
+
+        if (storage > 15) {
+            price = (storage - 15) * 25;
         }
-        if(price > 2000){
-            cout << "Heavy User" << endl; 
+
+        if (price > 2000) {
+            cout << "Heavy User" << endl;
         }
-        cout << "Your total amount is: " << price << endl;
+
+        cout << "Amount to pay: " << price << endl;
         total += price;
     }
-    cout << "Your total earnings are: " << total;
-    
+
+    cout << "Total earnings: " << total << endl;
     return 0;
 }
